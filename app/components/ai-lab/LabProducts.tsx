@@ -14,7 +14,7 @@ function ProductCard({ p, i }: { p: LabProduct; i: number }) {
   return (
     <Reveal delay={i * 0.08} className="h-full">
       <article className={cn("on-dark group relative flex h-full flex-col overflow-hidden rounded-xl text-white ring-1 ring-white/10 transition-shadow duration-slow hover:shadow-lift", t.dark)}>
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10" aria-hidden="true">
+        <div className="relative aspect-[16/8] overflow-hidden border-b border-white/10" aria-hidden="true">
           <Image
             src={p.image.src}
             alt=""

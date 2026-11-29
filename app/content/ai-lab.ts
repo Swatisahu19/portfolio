@@ -15,15 +15,15 @@ export type Theme = "honey" | "signal" | "lime";
 /* ------------------------------------------------------------------ */
 
 export const labIntro = {
-  lines: ["Ideas into products.", "AI into action."],
-  lead: "An applied product lab where I turn everyday problems into working products using AI.",
+  lines: ["Independent products.", "Real product questions."],
+  lead: "Three products I conceived, scoped and launched independently, each built to test one product question with AI at its core.",
   body: [
     "I identify the problem, define the product experience, make the technology and architecture decisions, and take ideas through building, testing and launch.",
-    "These experiments explore how AI can make products more useful, intelligent and accessible — while keeping privacy, reliability and human control at the centre.",
+    "Each one is a set of product decisions: what to automate, what to leave to people, how to prove the AI behaves, and what to leave out.",
   ],
-  note: "Independent experiments, not commercial products. The goal is to show how I think, make product decisions and turn ideas into working technology.",
+  note: "Each product is live and labelled with its real maturity.",
   howIWork:
-    "I owned the product direction, problem definition, scope, prioritisation, product experience, key technology and architecture decisions, evaluation approach and final product review. I used Claude as my AI coding partner to accelerate implementation, testing and iteration.",
+    "I owned the product direction, problem definition, scope, prioritisation, product experience, key technology and architecture decisions, evaluation approach and final product review.",
 };
 
 export type LabProduct = {
@@ -53,9 +53,9 @@ export const htShots = {
 } satisfies Record<string, Img>;
 
 export const asShots = {
-  home: { src: `${AS}/home.jpg`, w: 2000, h: 1250, alt: "THE AI SIGNAL homepage: 'AI is moving fast. Here's what matters today.' with Today's #1 story and the intelligence panel.", caption: "The live homepage on 29 November 2026, with Today's #1 and the intelligence panel." },
+  home: { src: `${AS}/home.jpg`, w: 2000, h: 1250, alt: "THE AI SIGNAL homepage: 'AI is moving fast. Here's what matters today.' with Today's #1 story and the intelligence panel.", caption: "The live homepage, with Today's #1 and the intelligence panel." },
   readOne: { src: `${AS}/read-one.jpg`, w: 2000, h: 1500, alt: "The 'If you read one thing…' story with 'Why should I care?' and a labelled 'What happens next? Prediction' panel.", caption: "'If you read one thing…': one story, why it matters, and what may happen next, labelled as a prediction." },
-  briefing: { src: `${AS}/briefing.jpg`, w: 2000, h: 1250, alt: "The daily briefing for 29 November 2026 listing the Big 5 stories with scores and topic tags.", caption: "The daily briefing: the Big 5, each with a score out of 10, topic, source count and verification label." },
+  briefing: { src: `${AS}/briefing.jpg`, w: 2000, h: 1250, alt: "A daily briefing listing the Big 5 stories with scores and topic tags.", caption: "The daily briefing: the Big 5, each with a score out of 10, topic, source count and verification label." },
   feed: { src: `${AS}/feed.jpg`, w: 2000, h: 1250, alt: "The intelligence feed with filters and story cards showing importance scores.", caption: "The intelligence feed, filterable by topic, company, person, region and score." },
   studio: { src: `${AS}/studio.jpg`, w: 2000, h: 1250, alt: "Content Studio with a draft seven-slide LinkedIn carousel, download buttons and a Draft status.", caption: "Content Studio: a seven-slide carousel draft. Nothing is published automatically." },
   entities: { src: `${AS}/entities.jpg`, w: 2000, h: 1250, alt: "People & Companies directory of tracked AI companies, leaders and researchers.", caption: "Profiles for the 76 tracked companies, leaders, researchers and labs." },
@@ -69,9 +69,9 @@ export const labProducts: LabProduct[] = [
     description:
       "A privacy-conscious conversation analysis tool that helps people examine potential romance-scam warning signs through six evidence-led detection lenses.",
     metrics: [
-      { value: "2", label: "build days" },
       { value: "6", label: "detection lenses" },
       { value: "46", label: "backend tests" },
+      { value: "7", label: "browser journeys" },
     ],
     cta: "Explore case study",
     href: "/ai-lab/honeytrap",
@@ -84,10 +84,10 @@ export const labProducts: LabProduct[] = [
     name: "AI SIGNAL",
     tagline: "AI is moving fast. Here's what matters today.",
     description:
-      "A daily AI intelligence desk that tracks companies, leaders and research, filters information overload and turns important developments into actionable insights.",
+      "A daily AI intelligence desk that tracks companies, leaders and research, ranks each development by importance and explains why it matters, with the source attached.",
     metrics: [
-      { value: "2", label: "build days" },
       { value: "76", label: "tracked entities" },
+      { value: "~340", label: "sources" },
       { value: "225", label: "evaluation cases" },
     ],
     cta: "Explore case study",
@@ -101,10 +101,10 @@ export const labProducts: LabProduct[] = [
     name: "HR BUDDY",
     tagline: "All your HR needs in one simple chat.",
     description:
-      "An AI-powered HRMS prototype connecting employee services, people operations and HR workflows through an intelligent conversational assistant.",
+      "An AI-powered HRMS prototype connecting employee services, people operations and HR workflows, with an assistant that answers from live HR data and prepares requests for the employee to confirm.",
     metrics: [
       { value: "16", label: "modules" },
-      { value: "11", label: "build days" },
+      { value: "41", label: "permission-checked tools" },
       { value: "87", label: "AI test questions" },
     ],
     cta: "Explore HR Buddy",
@@ -119,7 +119,7 @@ export const principles = [
   "Start with a real, everyday frustration.",
   "Let technology do the heavy lifting while people retain meaningful control.",
   "Build trust through privacy, evidence, transparent labels and clear limits.",
-  "Ship quickly, then test and improve.",
+  "Launch small, then test with evidence.",
   "Evaluate AI behaviour, not just whether the application works.",
   "Keep prototypes lean without confusing low infrastructure spend with zero total cost.",
 ];
@@ -147,9 +147,9 @@ export const honeytrap = {
   intro:
     "A privacy-conscious conversation analysis tool that helps people examine potential romance-scam warning signs in their chats. It organises patterns into an evidence-backed case report, so users can review what happened without being handed a verdict.",
   metrics: [
-    { value: "2", label: "build days" },
     { value: "6", label: "detection lenses" },
     { value: "46", label: "backend tests" },
+    { value: "7", label: "browser journeys" },
     { value: "Live", label: "prototype" },
   ] as Metric[],
   roles: [
@@ -277,7 +277,6 @@ export const honeytrap = {
   ],
 
   stack: [
-    { layer: "Design", items: ["Lovable (initial UI)"] },
     { layer: "Web app", items: ["React", "Vite", "TanStack Router", "Tesseract.js"] },
     { layer: "Analysis API", items: ["Python", "FastAPI", "Rule engine + validator"] },
     { layer: "Quality", items: ["Pytest", "Vitest", "Playwright", "GitHub Actions"] },
@@ -327,9 +326,9 @@ export const aiSignal = {
   intro:
     "A daily AI intelligence desk that monitors developments across the ecosystem, filters the noise and explains the stories that matter in plain English.",
   metrics: [
-    { value: "2", label: "build days" },
     { value: "76", label: "tracked entities" },
     { value: "~340", label: "sources" },
+    { value: "14", label: "test suites" },
     { value: "225", label: "evaluation cases" },
   ] as Metric[],
   roles: [

@@ -11,14 +11,13 @@ const SOFTENED = (): Check => ({
   source: "Resume, Oct 2026",
   note: "Rounded down for the public site.",
 });
-const LIVE_SITE: Check = { status: "verified", source: "swati-sahu.com, live version" };
 
 export const site = {
   name: "Swati Sahu",
   url: "https://swati-sahu.com",
-  title: "Swati Sahu: Product Leader, Digital Transformation & AI",
+  title: "Swati Sahu — Principal Product Manager, Enterprise & Digital Platforms",
   description:
-    "Product leader with 11 years building revenue platforms, enterprise systems and consumer products for a leading Indian media group and beyond. Case studies in Salesforce-led sales transformation, 0→1 launches and applied AI.",
+    "Principal Product Manager at HT Media with 11+ years in product. Case studies in Salesforce-native ad sales, a 0→1 circulation platform for 500,000+ subscribers, and applied AI on a 50M+ user platform.",
   role: "Principal Product Manager, Enterprise & Digital Products",
   location: "Noida, India",
   email: "swati.sahu0190@gmail.com",
@@ -46,20 +45,13 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Product Leadership / Digital Transformation / AI",
-  headline: ["Building digital", "products that move", "businesses"],
+  eyebrow: "Product leadership · Enterprise & digital platforms",
+  headline: ["I run product", "for the platforms", "a business"],
   /** Final highlighted word of the headline */
-  headlineAccent: "forward",
+  headlineAccent: "earns on",
   statement:
-    "Principal Product Manager with 11+ years across enterprise platforms, digital products and transformation. I connect product strategy to revenue and operating outcomes, and I build AI-enabled products hands-on.",
-  floatingLabels: [
-    "PRODUCT STRATEGY",
-    "DIGITAL TRANSFORMATION",
-    "AI INNOVATION",
-    "PLATFORM THINKING",
-    "BUSINESS GROWTH",
-    "CUSTOMER EXPERIENCE",
-  ],
+    "Principal Product Manager with 11+ years in product. At HT Media I own the platforms that carry revenue and operations: ad sales on Salesforce and SAP, newspaper circulation and the digital content platform. I decide where ML and GenAI earn their place in them.",
+  floatingLabels: [] as string[],
   /** Seniority and scope at a glance; outcomes live in Impact, so nothing repeats */
   credibility: [
     "Principal PM · HT Media",
@@ -113,25 +105,25 @@ export const philosophy = {
     {
       n: "01",
       name: "Strategy",
-      line: "Identifying meaningful problems and establishing product direction.",
+      line: "I start from the commercial problem: who loses money or time today, and what would change it.",
       practice: ["North-star metrics and KPI trees", "Roadmaps tied to funding decisions", "Saying no, in writing"],
     },
     {
       n: "02",
       name: "Execution",
-      line: "Translating strategy into scalable and usable products.",
+      line: "Sequence for foundations: digitise before you optimise, integrate before you launch.",
       practice: ["PRD and sprint standards", "MVP cut lines", "Integration-first delivery"],
     },
     {
       n: "03",
-      name: "Growth",
-      line: "Driving adoption, engagement, revenue, and measurable impact.",
+      name: "Adoption",
+      line: "For thousands of users, enablement is part of the build, not a launch task.",
       practice: ["Experimentation at velocity", "Funnel and payment diagnostics", "Retention loops"],
     },
     {
       n: "04",
-      name: "Innovation",
-      line: "Exploring emerging technology and rethinking existing experiences.",
+      name: "Applied AI",
+      line: "Pilot with experts before customers, evaluate vendors before committing spend, and measure whether a model removes work or adds relevance.",
       practice: ["Applied AI and personalisation", "Prototype before PRD", "Replacing tools that no longer fit"],
     },
   ],
@@ -156,20 +148,23 @@ export const experience: Role[] = [
     period: "May 2022 – Present",
     start: "2022",
     summary:
-      "Run the product vertical across Print, Digital, Jobs and Radio, plus the enterprise application estate: Salesforce, SAP, Zoho and in-house systems. Report to the CIO.",
+      "Run the product vertical across Print, Digital, Jobs and Radio, plus the enterprise application estate: Salesforce, SAP, Zoho and in-house systems. Lead a 20-person product and engineering organisation and report to the CIO.",
     scope: [
       "Lead a 20-person product and engineering organisation: PMs, engineering managers, engineers, QA, design and analytics",
       "Own build-vs-buy, consolidation and AI-adoption decisions across the enterprise stack",
       "Arbitrate competing requirements from Finance, Sales, Marketing, Strategy and Legal",
-      "Lead India DPDP data-privacy readiness across every customer-facing system",
       "Own the 50M+ user digital content platform: roadmap, north-star metrics, personalisation, subscription conversion",
+      "Ran GenAI pilots for summarisation and auto-tagging inside editorial workflows",
+      "Defining requirements to replace a licensed HRMS with an in-house platform: parity first, then no-code forms, workflows and approvals for HR",
     ],
     outcomes: [
       "₹100 Cr+ annual ad bookings on one Salesforce-native platform, used by 5,000+ sellers",
-      "Order-to-invoice 40% faster through the Salesforce–SAP integration",
       "0→1 route platform: 500K+ subscribers, 99% delivery accuracy, 80% fewer complaints",
+      "Hired and mentor a Senior PM and two PMs; set the discovery, PRD and prioritisation standards used across the vertical",
+      "Order-to-invoice 40% faster through the Salesforce–SAP integration",
       "10,000+ vendors and agents moved online; order cycle time halved",
       "Student assessment programme: 900K registrations, ₹10 Cr+ annual revenue",
+      "Lead India DPDP readiness across every customer-facing system: consent capture, data-subject rights, retention and audit, with Legal and Engineering",
     ],
     tags: ["Enterprise platforms", "Salesforce & SAP", "0→1", "Applied AI", "Org leadership"],
     check: RESUME,
@@ -210,7 +205,7 @@ export const experience: Role[] = [
     summary:
       "Led competitive-intelligence engagements for enterprise clients. It's where I learned to take a market apart before deciding what to build.",
     scope: ["Restructured research delivery workflows", "Built benchmarking frameworks; mentored a delivery team"],
-    outcomes: ["30% shorter turnaround", "40% better client competitive positioning"],
+    outcomes: ["30% shorter turnaround on research engagements"],
     tags: ["Market intelligence", "Benchmarking", "Client leadership"],
     check: RESUME,
   },
@@ -230,31 +225,23 @@ export const toolkit = [
   { group: "Salesforce & enterprise", items: ["Sales Cloud", "Service Cloud", "Einstein", "SAP ERP", "Zoho", "REST APIs"] },
   { group: "Data & experimentation", items: ["SQL", "Amplitude", "Mixpanel", "Power BI", "A/B testing"] },
   { group: "Product", items: ["JIRA", "Aha!", "Confluence", "Figma", "Miro", "Whimsical"] },
-  { group: "AI building", items: ["Claude", "Cursor", "Lovable"] },
+  { group: "Applied AI", items: ["Salesforce Einstein", "ML personalisation", "LLM integration (Gemini)", "AI evaluation design"] },
 ];
 
 export const lab: LabProject[] = [
   {
     name: "HR Buddy",
-    subtitle: "Independent product experiment · AI-powered HRMS",
+    subtitle: "Independent product · AI-powered HRMS",
     featured: true,
     stage: "LIVE PRODUCT",
     problem: "Enterprise HR workflows are distributed across modules, forms and approval chains.",
-    conceptLabel: "Experiment",
-    concept: "Could I build a complete HRMS with an integrated AI assistant using AI-assisted development?",
-    contribution: "Product vision, requirements, architecture decisions, workflow design, AI interaction design, testing and production launch.",
-    approach: [
-      "Claude Code as AI development partner",
-      "Google Gemini as the in-product AI provider",
-      "Permission-aware AI tools",
-      "Synthetic data",
-      "Automated testing and evaluation",
-    ],
-    outcome: "A working HRMS with 16 modules and an integrated AI assistant, live in production.",
+    concept: "One HRMS for the employee journey, with an assistant that answers from live HR data and acts only within the user's permissions.",
+    contribution: "Product vision, requirements, architecture decisions, workflow design, AI interaction design, evaluation and launch.",
+    approach: ["Google Gemini as the in-product AI provider", "Permission-aware AI tools", "Synthetic data", "Automated testing and evaluation"],
+    outcome: "A working HRMS with 16 modules and an integrated AI assistant, live on synthetic data.",
     stageNote: "Live at swati-sahu.com/hr-buddy, on synthetic data.",
     links: [
       { label: "Read case study", href: "/work/hr-buddy" },
-      { label: "The AI experiment", href: "/lab/hr-buddy-experiment" },
       { label: "Explore product", href: "/hr-buddy", external: true },
     ],
     check: { status: "verified", source: "HR Buddy features, AI and technology (15 Nov 2026)" },
@@ -264,62 +251,26 @@ export const lab: LabProject[] = [
     subtitle: "Open source",
     stage: "LIVE PRODUCT",
     problem: "Product managers rebuild the same PRDs, prioritisation sheets and SQL from scratch on every project.",
-    concept: "A working kit of templates, AI prompts, frameworks and SQL snippets, wired for AI-assisted editing in Cursor.",
+    concept: "An open-source kit of PRD templates, prioritisation frameworks, SQL snippets and AI prompts for product managers.",
     contribution: "Designed the structure, wrote the templates and prompt library, published it under MIT.",
-    approach: ["Markdown-only, zero build step", "Cursor rules encode conventions"],
+    approach: ["Markdown-only, zero build step"],
     stageNote: "Public repository, maintained.",
     href: "https://github.com/Swatisahu19/pm-toolkit",
     hrefLabel: "View on GitHub",
     check: { status: "verified", source: "github.com/Swatisahu19/pm-toolkit README" },
   },
-  {
-    name: "GenAI editorial pilots",
-    subtitle: "Editorial workflow",
-    stage: "PROTOTYPE",
-    problem: "Editorial teams spend time on repetitive work around every story: summaries, tags and metadata.",
-    concept: "Generative AI inside the editorial workflow for summarisation and auto-tagging, with editors staying in control.",
-    contribution: "Ran the pilots as part of owning AI adoption across the product estate.",
-    approach: ["Pilot inside existing workflow", "Human review before publish"],
-    stageNote: "Piloted in editorial workflows. Not a reader-facing product.",
-    check: { status: "drafted", source: "Resume, Oct 2026 (pilots); problem framing drafted", note: "Confirm the framing and current status of the pilots." },
-  },
-  {
-    name: "In-house HRMS",
-    subtitle: "HT Media initiative · separate from HR Buddy",
-    stage: "CONCEPT",
-    problem: "Replace a licensed SaaS HRMS with a platform HR admins can configure themselves.",
-    concept: "An in-house HRMS that rebuilds every configured rule with parity first, then fixes known pain points, with no-code forms, workflows and approvals for HR admins.",
-    contribution: "Product owner for requirements: discovery walkthroughs with HR, scope and phasing, PRD.",
-    approach: ["Parity principle with signed-off deviations", "MoSCoW phasing across 9 Phase 1 modules"],
-    stageNote: "Requirements defined. Build not yet started.",
-    check: { status: "verified", source: "Swati, Nov 2026: HT Media initiative, concept stage" },
-  },
-  {
-    name: "This portfolio",
-    subtitle: "swati-sahu.com",
-    stage: "LIVE PRODUCT",
-    problem: "A static CV page could not show how I think about products, only where I have worked.",
-    concept: "A case-study-led site built with AI pair-programming, with every claim stored as reviewable data with its source.",
-    contribution: "Product direction, content model and review. Built with Claude and Cursor.",
-    approach: ["Next.js App Router, static output", "Claims carry provenance and review status"],
-    stageNote: "Live at swati-sahu.com.",
-    href: "https://github.com/Swatisahu19/portfolio",
-    hrefLabel: "View source",
-    check: LIVE_SITE,
-  },
 ];
 
 export const about = {
-  headline: "Part strategist. Part builder.",
+  headline: "Commercial judgment, platform depth.",
   paragraphs: [
     "I started in competitive intelligence, taking markets apart for consulting clients. The habit stuck: before I decide what to build, I want to know who is winning, why, and what it would take to change that.",
-    "My best work sits where revenue meets legacy operations, and I use AI as both a buyer and a builder: ML and GenAI on the platforms I own, and hands-on products like HR Buddy.",
-    "I'm looking for Director, Head of Product and Principal Product roles in India, Europe or the Middle East, where commercial and technical judgment both matter.",
+    "My best work sits where revenue meets legacy operations: ad sales moved onto one Salesforce platform and wired to SAP, newspaper circulation taken from manual orders to subscriber-level tracking, and a standalone product line I run as a business. On the platforms I own, I decide where ML and GenAI earn their place. Outside work, I build small AI products to test product questions end to end.",
   ],
 };
 
 export const contact = {
-  headline: "Have an interesting problem to solve?",
+  headline: "Hiring a product leader for enterprise or digital platforms?",
   copy:
-    "Hiring for a senior product role, or want to compare notes on enterprise platforms and AI? Write to me directly, or use the form.",
+    "I'm looking for Director, Head of Product and Principal roles in India, Europe or the Middle East. Write to me directly, or use the form.",
 };

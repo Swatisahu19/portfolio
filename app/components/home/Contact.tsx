@@ -7,12 +7,14 @@ import { NetworkCanvas } from "@/components/hero/NetworkCanvas";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
 import { ArrowGlyph, Button } from "@/components/ui/button";
 
-const TOPICS = ["Leadership role", "Advisory / consulting", "Speaking or writing", "HR Buddy code access", "Just saying hello"];
+const TOPICS = ["Leadership role", "Advisory / consulting", "Speaking or writing", "Just saying hello"];
+/** Offered only when a link asks for it (HR Buddy's "Request code access") */
+const ACCESS_TOPIC = "HR Buddy code access";
 
 /** Links can preselect a topic, e.g. /?topic=hr-buddy-access#contact */
 const PRESETS: Record<string, { topic: string; message: string }> = {
   "hr-buddy-access": {
-    topic: "HR Buddy code access",
+    topic: ACCESS_TOPIC,
     message: "I'd like access to the HR Buddy repository. A little about me and why I'm interested:",
   },
 };
@@ -27,11 +29,13 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   const [topic, setTopic] = useState(TOPICS[0]);
   const [message, setMessage] = useState("");
+  const [topics, setTopics] = useState(TOPICS);
 
   // Read the preset after mount, so the page stays fully static
   useEffect(() => {
     const preset = PRESETS[new URLSearchParams(window.location.search).get("topic") ?? ""];
     if (!preset) return;
+    setTopics((t) => (t.includes(preset.topic) ? t : [...t, preset.topic]));
     setTopic(preset.topic);
     setMessage((m) => m || preset.message);
   }, []);
@@ -62,7 +66,7 @@ export function Contact() {
   const field = "w-full rounded-sm border border-white/15 bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-white/35 transition-colors focus:border-lime focus:outline-none focus-visible:outline-none";
 
   return (
-    <section id="contact" data-theme="dark" className="on-dark relative isolate overflow-hidden bg-night py-24 text-white md:py-36" aria-label="Contact">
+    <section id="contact" data-theme="dark" className="on-dark relative isolate overflow-hidden bg-night py-16 text-white md:py-24" aria-label="Contact">
       <div className="tech-grid-dark grid-fade absolute inset-0 -z-20" aria-hidden="true" />
       <div className="absolute inset-0 -z-10">
         <NetworkCanvas theme="dark" density={0.7} geometry={[{ kind: "ico", x: 0.84, y: 0.3, r: 0.22, speed: 0.7 }]} />
@@ -82,7 +86,7 @@ export function Contact() {
             <p className="eyebrow text-white/60">Get in touch</p>
           </Reveal>
           <h2 className="mt-8 text-d-lg font-medium">
-            <LineReveal lines={["Have an interesting", "problem to solve?"]} />
+            <LineReveal lines={["Hiring a product leader", "for enterprise or", "digital platforms?"]} />
           </h2>
           <Reveal delay={0.15}><p className="mt-8 max-w-md text-lg leading-relaxed text-white/65">{contact.copy}</p></Reveal>
 
@@ -149,7 +153,7 @@ export function Contact() {
                 <fieldset>
                   <legend className="mb-2 text-sm text-white/70">Topic</legend>
                   <div className="flex flex-wrap gap-2">
-                    {TOPICS.map((t) => (
+                    {topics.map((t) => (
                       <label key={t} className="cursor-pointer">
                         <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => setTopic(t)} className="peer sr-only" />
                         <span className="label inline-block rounded-full border border-white/15 px-3 py-2 text-white/70 transition-colors peer-checked:border-lime peer-checked:bg-lime peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-lime">

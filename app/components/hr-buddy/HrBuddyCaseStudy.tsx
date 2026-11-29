@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { caseStudies } from "@/content/case-studies";
 import {
   aiCapabilities,
   chatbotVsAssistant,
@@ -12,17 +11,15 @@ import {
   status,
   tradeoffs,
   nextSteps,
+  maturityNote,
+  method,
   opportunity,
   safeguards,
   shots,
-  stack,
-  timeline,
   validation,
-  validationNote,
 } from "@/content/hr-buddy";
 import { Section } from "@/components/case-study/CaseStudyView";
 import { CaseToc, type TocItem } from "@/components/case-study/CaseToc";
-import { CountUp } from "@/components/motion/CountUp";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
 import { ArrowGlyph, Button } from "@/components/ui/button";
 import { AiFlow } from "./AiFlow";
@@ -36,11 +33,11 @@ const SECTIONS = [
   { id: "product", label: "Users & product scope" },
   { id: "ai", label: "HR Buddy AI" },
   { id: "responsible-ai", label: "Safeguards" },
-  { id: "technology", label: "Architecture & stack" },
+  { id: "technology", label: "Architecture" },
   { id: "validation", label: "Evaluation & testing" },
   { id: "decisions", label: "Decisions & trade-offs" },
-  { id: "status", label: "Live, simulated, roadmap" },
-  { id: "timeline", label: "Execution timeline" },
+  { id: "status", label: "Product maturity" },
+  { id: "method", label: "How I ran it" },
   { id: "lessons", label: "Learnings" },
 ];
 const toc: TocItem[] = SECTIONS.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
@@ -57,8 +54,10 @@ function Ext({ href, children, className }: { href: string; children: React.Reac
 }
 
 export function HrBuddyCaseStudy() {
-  const prev = caseStudies[caseStudies.length - 1];
-  const next = caseStudies[0];
+  const more = [
+    { dir: "Previous", label: "AI Lab", title: "AI Signal", href: "/ai-lab/ai-signal" },
+    { dir: "Next", label: "AI Lab", title: "HONEYTRAP", href: "/ai-lab/honeytrap" },
+  ];
 
   return (
     <article>
@@ -73,9 +72,9 @@ export function HrBuddyCaseStudy() {
         <div className="shell relative pb-16 md:pb-24">
           <Reveal>
             <nav aria-label="Breadcrumb" className="label flex items-center gap-3 text-white/50">
-              <Link href="/#work" className="link-draw hover:text-current">Work</Link>
+              <Link href="/ai-lab" className="link-draw hover:text-current">AI Lab</Link>
               <span aria-hidden="true">/</span>
-              <span className="text-lime">Case study {hrBuddy.index}</span>
+              <span className="text-lime" aria-current="page">HR Buddy</span>
             </nav>
           </Reveal>
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-end">
@@ -96,11 +95,9 @@ export function HrBuddyCaseStudy() {
             </div>
             <Reveal delay={0.4} className="lg:col-span-4">
               <div className="glass-dark rounded-lg p-6">
-                <p className="label text-white/50">Timeline</p>
-                <p className="mt-3 font-display text-[clamp(3rem,6vw,5rem)] font-medium leading-none tracking-[-0.015em] text-lime">
-                  <CountUp to={hrBuddy.achievement.countTo} suffix={hrBuddy.achievement.suffix} fallback={hrBuddy.achievement.value} />
-                </p>
-                <p className="mt-3 text-sm text-white/65">{hrBuddy.achievement.label}</p>
+                <p className="label text-white/50">Status</p>
+                <p className="mt-3 font-display text-[clamp(3rem,6vw,5rem)] font-medium leading-none tracking-[-0.015em] text-lime">Live</p>
+                <p className="mt-3 text-sm text-white/65">{hrBuddy.statusNote}</p>
               </div>
             </Reveal>
           </div>
@@ -119,12 +116,10 @@ export function HrBuddyCaseStudy() {
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-sm text-white/50">{hrBuddy.accessNote} {hrBuddy.accessNote2}</p>
           </Reveal>
 
           <Reveal delay={0.25} className="mt-14 grid gap-6 lg:grid-cols-12 lg:items-start">
-            <Shot shot={shots.dashboard} dark priority className="lg:col-span-8" sizes="(min-width: 1024px) 60vw, 100vw" />
-            <Shot shot={shots.confirm} dark className="lg:col-span-4 lg:mt-24" sizes="(min-width: 1024px) 30vw, 100vw" />
+            <Shot shot={shots.dashboard} dark priority className="lg:col-span-10 lg:col-start-2" sizes="(min-width: 1024px) 75vw, 100vw" />
           </Reveal>
         </div>
       </header>
@@ -150,7 +145,6 @@ export function HrBuddyCaseStudy() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-4 text-sm text-mute">{opportunity.note}</p>
           </Section>
 
           {/* 02 Product */}
@@ -189,9 +183,8 @@ export function HrBuddyCaseStudy() {
             </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-              <Reveal><Shot shot={shots.leave} sizes="(min-width: 768px) 40vw, 100vw" /></Reveal>
-              <Reveal delay={0.08}><Shot shot={shots.attendance} sizes="(min-width: 768px) 40vw, 100vw" /></Reveal>
-              <Reveal className="md:col-span-2"><Shot shot={shots.goals} sizes="(min-width: 1024px) 70vw, 100vw" /></Reveal>
+              <Reveal><Shot shot={shots.attendance} sizes="(min-width: 768px) 40vw, 100vw" /></Reveal>
+              <Reveal delay={0.08}><Shot shot={shots.goals} sizes="(min-width: 768px) 40vw, 100vw" /></Reveal>
             </div>
           </Section>
 
@@ -280,28 +273,11 @@ export function HrBuddyCaseStudy() {
           <Section n={n("technology")} id="technology" title="Technology">
             <Reveal className="prose-case max-w-prose">
               <p>
-                One TypeScript codebase: a React single-page app and a Hono API that runs as one Vercel function in Singapore, next to a Neon Postgres database. The
-                schema is plain Postgres, so it can move to another managed Postgres unchanged.
+                One TypeScript codebase on Vercel and Postgres. The AI orchestrator uses the same permission-checked API as the screens, so the assistant can never
+                reach data the user couldn't. The schema is plain Postgres, so it can move to another managed Postgres unchanged.
               </p>
             </Reveal>
             <Reveal className="mt-10"><Architecture /></Reveal>
-            <div className="mt-10 grid gap-px overflow-hidden rounded-lg bg-ink/10 sm:grid-cols-2 xl:grid-cols-3">
-              {stack.map((g, i) => (
-                <Reveal key={g.layer} delay={(i % 3) * 0.05} className="bg-paper p-6">
-                  <p className="label text-mute">{g.layer}</p>
-                  <ul className="mt-4 space-y-2.5">
-                    {g.items.map((it) => (
-                      <li key={it.name} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <span className="font-medium">{it.name}</span>
-                        {it.status === "live" && <span className="label rounded-full bg-lime px-1.5 py-0.5 text-ink">Live</span>}
-                        {it.status === "ready" && <span className="label rounded-full border border-ink/25 px-1.5 py-0.5 text-ink-2">Not connected</span>}
-                        {it.note && <span className="w-full text-sm text-mute">{it.note}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
-            </div>
           </Section>
 
           {/* 06 Validation */}
@@ -315,7 +291,6 @@ export function HrBuddyCaseStudy() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-4 text-sm text-mute">{validationNote}</p>
           </Section>
 
           {/* Decisions & trade-offs */}
@@ -344,7 +319,7 @@ export function HrBuddyCaseStudy() {
           </Section>
 
           {/* Live / simulated / roadmap */}
-          <Section n={n("status")} id="status" title="What is live, what is simulated, what is next">
+          <Section n={n("status")} id="status" title="Product maturity: live, simulated, next">
             <div className="grid gap-4 md:grid-cols-3">
               {[
                 { k: "Live", items: status.live, tone: "bg-lime text-ink" },
@@ -359,18 +334,17 @@ export function HrBuddyCaseStudy() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-4 text-sm text-mute">HR Buddy is an independent personal product experiment. It is not an employer product, and it is not a production-hardened enterprise deployment.</p>
+            <p className="mt-4 text-sm text-mute">{maturityNote}</p>
           </Section>
 
-          {/* 07 Timeline */}
-          <Section n={n("timeline")} id="timeline" title="Execution timeline">
-            <ol className="relative space-y-8 border-l border-ink/15 pl-8">
-              {timeline.map((t, i) => (
-                <Reveal as="li" key={t.title} delay={i * 0.05} className="relative">
-                  <span className={cn("absolute -left-[37px] top-1.5 h-3 w-3 rounded-full ring-4 ring-ivory", i === timeline.length - 1 ? "bg-lime" : "bg-ink")} aria-hidden="true" />
-                  <p className="label text-cobalt">{t.date} 2026</p>
-                  <p className="mt-1 font-display text-2xl">{t.title}</p>
-                  <p className="mt-1.5 max-w-prose leading-relaxed text-ink-2">{t.body}</p>
+          {/* How I ran it */}
+          <Section n={n("method")} id="method" title="How I ran it">
+            <ol className="grid gap-px overflow-hidden rounded-lg bg-ink/10 sm:grid-cols-2">
+              {method.map((m, i) => (
+                <Reveal as="li" key={m.title} delay={(i % 2) * 0.05} className="bg-paper p-6">
+                  <span className="font-mono text-xs text-cobalt">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-3 font-display text-xl">{m.title}</p>
+                  <p className="mt-2 leading-relaxed text-ink-2">{m.body}</p>
                 </Reveal>
               ))}
             </ol>
@@ -387,35 +361,23 @@ export function HrBuddyCaseStudy() {
               ))}
             </div>
 
-            <Reveal className="mt-10">
-              <Link
-                href={hrBuddy.experimentHref}
-                className="group/btn group flex flex-col gap-4 rounded-xl bg-ink p-6 text-ivory transition-colors hover:bg-ink/90 sm:flex-row sm:items-center sm:justify-between md:p-8"
-              >
-                <span>
-                  <span className="label text-lime">From the AI & product lab</span>
-                  <span className="mt-2 block font-display text-2xl sm:text-3xl">How I built it: an 11-day experiment with AI</span>
-                </span>
-                <span className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.12em]">Read the experiment <ArrowGlyph /></span>
-              </Link>
-            </Reveal>
           </Section>
         </div>
       </div>
 
       {/* ---------------- Next / prev ---------------- */}
-      <nav aria-label="More case studies" data-theme="dark" className="on-dark mt-12 bg-night text-white">
+      <nav aria-label="More from the AI Lab" data-theme="dark" className="on-dark mt-12 bg-night text-white">
         <div className="shell grid md:grid-cols-2">
-          {[{ c: prev, dir: "Previous" }, { c: next, dir: "Next" }].map(({ c: x, dir }, i) => (
+          {more.map((x, i) => (
             <Link
-              key={dir}
-              href={`/work/${x.slug}`}
+              key={x.dir}
+              href={x.href}
               className={cn("group/btn group relative py-14 transition-colors md:py-20", i === 1 && "border-t border-white/10 md:border-l md:border-t-0 md:pl-12 md:text-right")}
             >
-              <p className="label text-white/50">{dir} case study · {x.index}</p>
+              <p className="label text-white/50">{x.dir} · {x.label}</p>
               <p className="mt-4 text-d-md font-medium transition-colors group-hover:text-lime">{x.title}</p>
               <span className={cn("mt-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] text-white/70", i === 1 && "md:flex-row-reverse")}>
-                {dir === "Previous" ? <span className="rotate-180"><ArrowGlyph /></span> : <ArrowGlyph />}
+                {x.dir === "Previous" ? <span className="rotate-180"><ArrowGlyph /></span> : <ArrowGlyph />}
                 Read
               </span>
             </Link>

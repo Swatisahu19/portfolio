@@ -92,7 +92,7 @@ export function CaseStudyView({ c }: { c: CaseStudy }) {
   const toc: TocItem[] = ALL_SECTIONS.filter((x) => visible[x.id]).map((x, i) => ({ ...x, n: String(i + 1).padStart(2, "0") }));
   const num = (id: SectionId) => toc.find((t) => t.id === id)?.n ?? "";
   // Prev/next ring runs through every case study, including HR Buddy (05)
-  const ring = [...caseStudies.map(({ slug, index, title }) => ({ slug, index, title })), { slug: hrBuddy.slug, index: hrBuddy.index, title: hrBuddy.cardTitle }];
+  const ring = caseStudies.map(({ slug, index, title }) => ({ slug, index, title }));
   const idx = ring.findIndex((x) => x.slug === c.slug);
   const next = ring[(idx + 1) % ring.length];
   const prev = ring[(idx - 1 + ring.length) % ring.length];
