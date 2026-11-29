@@ -20,6 +20,12 @@
     --c-lime-ink: 72 102 0;      /* lime-family text on light, 6.1:1 */
     --c-cobalt: 46 76 255;       /* secondary accent */
     --c-cobalt-soft: 222 228 255;
+    /* AI Lab product accents */
+    --c-honey: 236 178 64;       /* HONEYTRAP: fills and on-dark */
+    --c-honey-ink: 140 88 0;     /* honey-family text on light, 5.4:1 on ivory */
+    --c-plum: 46 20 40;          /* HONEYTRAP dark surface */
+    --c-signal: 96 64 224;       /* AI Signal: violet, 5.8:1 on ivory */
+    --c-signal-soft: 236 232 255;
 
     /* Radius */
     --r-xs: 4px;
