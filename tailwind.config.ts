@@ -28,6 +28,12 @@ export default {
         cobalt: "rgb(var(--c-cobalt) / <alpha-value>)",
         "cobalt-soft": "rgb(var(--c-cobalt-soft) / <alpha-value>)",
         line: "rgb(var(--c-ink) / 0.1)",
+        /* AI Lab product accents: each product keeps its own personality on the shared base */
+        honey: "rgb(var(--c-honey) / <alpha-value>)",
+        "honey-ink": "rgb(var(--c-honey-ink) / <alpha-value>)",
+        plum: "rgb(var(--c-plum) / <alpha-value>)",
+        signal: "rgb(var(--c-signal) / <alpha-value>)",
+        "signal-soft": "rgb(var(--c-signal-soft) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
