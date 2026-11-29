@@ -25,7 +25,7 @@ const SECTIONS = [
 ];
 const toc: TocItem[] = SECTIONS.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
 const n = (id: string) => toc.find((t) => t.id === id)!.n;
-const LABEL = "THE AI SIGNAL · live, 29 Nov 2026";
+const LABEL = "THE AI SIGNAL · live product";
 
 export function AiSignalCaseStudy() {
   return (

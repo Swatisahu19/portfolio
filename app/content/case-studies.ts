@@ -46,7 +46,7 @@ export const caseStudies: CaseStudy[] = [
       ownership: "Product owner of Salesforce as the system of record for advertising and subscription revenue",
       teams: ["Sales", "Finance", "Marketing", "Strategy", "Legal", "Salesforce & SAP engineering"],
       intro:
-        "Advertising is how a news business pays for journalism, and here it's sold by a field force of thousands across print, digital and classifieds. I rebuilt how that selling works: one Salesforce-native flow for quoting, order capture, approvals and scheduling, wired to SAP so a booked order becomes an invoice and recognised revenue without anyone retyping it.",
+        "Advertising is how a news business pays for journalism, and here it's sold by a field force of thousands across print, digital and classifieds. My team and I rebuilt how that selling works: one Salesforce-native flow for quoting, order capture, approvals and scheduling, wired to SAP so a booked order becomes an invoice and recognised revenue without anyone retyping it.",
       check: RESUME,
     },
     context: {
@@ -434,12 +434,6 @@ export const caseStudies: CaseStudy[] = [
     },
     impact: [
       { value: "50M+", countTo: 50, suffix: "M+", label: "Users on the platform", definition: "Users across web, app and API", check: RESUME },
-      {
-        value: "4",
-        label: "ML and GenAI capabilities shipped or piloted",
-        detail: "Recommendations, auto-categorisation, summarisation, auto-tagging",
-        check: RESUME,
-      },
     ],
     challenges: [],
     learnings: {
@@ -457,7 +451,7 @@ export const caseStudies: CaseStudy[] = [
     card: {
       context: "A content platform serving 50M+ users across web, app and API.",
       contribution: "Own the roadmap, north-star metrics, personalisation and subscription conversion.",
-      outcomes: ["50M+ users on the platform", "4 ML and GenAI capabilities shipped or piloted, from recommendations to auto-tagging"],
+      outcomes: ["50M+ users on the platform", "ML in production for recommendations and classifieds categorisation; GenAI piloted with editors before readers"],
     },
   },
 

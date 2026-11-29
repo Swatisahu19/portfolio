@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
+  async redirects() {
+    // The HR Buddy experiment page was folded into the case study
+    return [{ source: '/lab/hr-buddy-experiment', destination: '/work/hr-buddy', permanent: true }]
+  },
   async rewrites() {
     const hrBuddy = 'https://hr-buddy-drab.vercel.app/hr-buddy'
     const honeytrap = 'https://honeytrap-wheat.vercel.app/honeytrap'

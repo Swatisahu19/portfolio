@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
 import { LabProductCards, MoreExperiments } from "@/components/ai-lab/LabProducts";
 
-const title = "AI Lab: ideas into products, AI into action";
+const title = "AI Lab: independent AI products by Swati Sahu";
 const description = `${labIntro.lead} ${labProducts.map((p) => p.name).join(", ")}: independent AI products, from problem to launch.`;
 
 export const metadata: Metadata = {
@@ -57,7 +57,7 @@ export default function AiLabPage() {
         <div className="shell grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="label text-cobalt">Shared principles</p>
-            <h2 id="principles-h" className="mt-4 text-d-md font-medium">How every experiment is built</h2>
+            <h2 id="principles-h" className="mt-4 text-d-md font-medium">How every product is built</h2>
           </div>
           <ol className="grid gap-px overflow-hidden rounded-lg bg-ink/10 sm:grid-cols-2 lg:col-span-8">
             {principles.map((p, i) => (
@@ -68,7 +68,7 @@ export default function AiLabPage() {
             ))}
           </ol>
           <Reveal className="lg:col-span-8 lg:col-start-5">
-            <p className="text-sm leading-relaxed text-mute">{labIntro.note} None is a hardened enterprise system.</p>
+            <p className="text-sm leading-relaxed text-mute">{labIntro.note}</p>
           </Reveal>
         </div>
       </section>

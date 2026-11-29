@@ -13,7 +13,7 @@ const VISIBLE = 3;
  */
 export function Experience() {
   return (
-    <section id="experience" className="relative border-t border-ink/10 py-24 md:py-32" aria-label="Leadership and experience">
+    <section id="experience" className="relative border-t border-ink/10 py-16 md:py-24" aria-label="Leadership and experience">
       <div className="shell">
         <SectionHead
           index="03"
@@ -23,7 +23,7 @@ export function Experience() {
         />
 
         {/* How I lead */}
-        <Reveal className="mt-14">
+        <Reveal className="mt-10">
           <ul className="grid gap-px overflow-hidden rounded-lg bg-ink/10 sm:grid-cols-2 lg:grid-cols-4" aria-label="How I lead">
             {philosophy.pillars.map((p) => (
               <li key={p.n} className="bg-paper p-5">
@@ -35,12 +35,38 @@ export function Experience() {
         </Reveal>
 
         {/* Roles */}
-        <ol className="mt-14 border-t border-ink/10">
+        <ol className="mt-10 border-t border-ink/10">
           {experience.map((role, i) => {
             const shown = role.outcomes.slice(0, VISIBLE);
             const more = role.outcomes.slice(VISIBLE);
+            /* Earlier roles: one compact row each, with scope behind the toggle */
+            if (i > 0)
+              return (
+                <Reveal as="li" key={role.company} className="grid gap-3 border-b border-ink/10 py-7 md:grid-cols-12 md:gap-8">
+                  <div className="md:col-span-3">
+                    <p className="label text-mute">{role.period}</p>
+                    <p className="mt-2 font-display text-xl leading-tight">{role.company}</p>
+                  </div>
+                  <div className="md:col-span-9">
+                    <h3 className="text-lg font-medium leading-snug">{role.title}</h3>
+                    <p className="mt-1.5 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-2">{role.summary}</p>
+                    <p className="mt-3 text-[0.9375rem] font-medium leading-relaxed">{role.outcomes.join(" · ")}</p>
+                    <details className="group mt-3">
+                      <summary className="label inline-flex cursor-pointer list-none items-center gap-2 text-ink-2 transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+                        <span className="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                        Scope
+                      </summary>
+                      <ul className="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-ink-2">
+                        {role.scope.map((x) => (
+                          <li key={x} className="flex gap-3"><span className="mt-[0.7em] h-px w-3 shrink-0 bg-ink/40" aria-hidden="true" />{x}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  </div>
+                </Reveal>
+              );
             return (
-              <Reveal as="li" key={role.company} className="grid gap-5 border-b border-ink/10 py-10 md:grid-cols-12 md:gap-8">
+              <Reveal as="li" key={role.company} className="grid gap-5 border-b border-ink/10 py-8 md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-3">
                   <p className="label text-mute">{role.period}</p>
                   <p className="mt-3 font-display text-2xl leading-tight">{role.company}</p>

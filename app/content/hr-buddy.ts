@@ -1,14 +1,15 @@
 import type { Check } from "./types";
 
 /**
- * HR Buddy: case study (/work/hr-buddy) and AI experiment (/lab/hr-buddy-experiment).
+ * HR Buddy: case study (/work/hr-buddy), linked from the AI Lab.
  *
  * Source of truth: "HR Buddy features, AI and technology" (15 Nov 2026).
  * Rules for this file:
  *  - Every number restates that document. No adoption, accuracy, revenue or
  *    user figures exist for HR Buddy, so none are published.
- *  - HR Buddy is an independent portfolio experiment on synthetic data. It is
- *    not an employer product and is separate from the "In-house HRMS" lab entry.
+ *  - HR Buddy is an independent product on synthetic data, separate from the
+ *    in-house HRMS initiative listed under the HT Media role.
+ *  - No build durations, build dates or development-tool credits (audit, 29 Nov 2026).
  *  - Built-but-not-connected (Anthropic adapter) and not-built items (Google
  *    Chat, SSO/MFA, sending notifications) are always labelled as such.
  */
@@ -17,44 +18,38 @@ export const HRB_SOURCE: Check = { status: "verified", source: "HR Buddy feature
 
 export const hrBuddy = {
   slug: "hr-buddy",
-  index: "05",
-  kicker: "AI-powered enterprise product · 0→1",
-  cardTitle: "Designing and Building an AI-Powered HRMS",
-  cardKicker: "Independent AI product · 0→1",
-  cardContext:
-    "HR Buddy is a working HRMS prototype I drove from product definition to production: employee self-service, manager workflows and HR administration across 16 modules, with an AI assistant that answers questions and prepares requests for employees to confirm.",
-  /** Strategy, execution and hands-on building, kept distinct */
-  cardRoles: [
-    { k: "Product strategy", v: "Vision, hypothesis, PRDs and phased scope" },
-    { k: "Product execution", v: "Architecture decisions, workflow and AI interaction design, testing, launch" },
-    { k: "Hands-on build", v: "Built with Claude Code as development partner and deployed to production" },
-  ],
-  cardOutcomes: ["16 working modules and an AI assistant with 41 permission-checked read tools", "Live in production, with 15 demo workflows passing a production check"],
+  kicker: "AI Lab · Independent product · AI-powered HRMS",
   title: "HR Buddy: Rethinking Enterprise HR Through AI",
   titleLines: ["HR Buddy: Rethinking", "Enterprise HR Through AI"],
   statement:
-    "An experiment in building an end-to-end enterprise HRMS with an intelligent AI assistant — from product vision to production in 11 days.",
-  cardDescription:
-    "Can an enterprise HRMS become more than a system of records? I built a full-stack HR platform spanning employee self-service, manager workflows and HR administration, with an AI assistant that can answer questions and prepare employee requests.",
-  context: "Independent product experiment",
-  cardRole: "Product Vision, Product Strategy, Product Architecture, AI Experience Design and End-to-End Execution",
-  role: "Product owner and AI-assisted product builder",
-  productType: "Enterprise HRMS / AI-powered application",
-  achievement: { value: "11 days", countTo: 11, suffix: " days", label: "From first prototype to production deployment, 1–11 November 2026." },
-  /** Homepage card only, as requested: the core build week */
-  cardAchievement: { value: "1 week", label: "From the PRD v0.3 rebuild to production deployment, 3–11 November 2026." },
+    "An end-to-end HRMS with an AI assistant that can answer, prepare and route HR requests, but never act beyond the permissions of the person asking.",
+  context: "Independent product · live on synthetic data",
+  role: "Product owner: vision, requirements, architecture decisions, AI design, evaluation and launch",
+  productType: "Enterprise HRMS with an AI assistant",
   liveUrl: "/hr-buddy",
   liveUrlDisplay: "swati-sahu.com/hr-buddy",
   /** The repository is private: visitors request access through the contact form */
   accessHref: "/?topic=hr-buddy-access#contact",
   accessLabel: "Request code access",
-  accessNote2: "The source code is private. Use the contact form to request access to the repository.",
-  experimentHref: "/lab/hr-buddy-experiment",
   caseHref: "/work/hr-buddy",
-  /** Production sign-in is gated; visitors need to ask for the code */
-  accessNote: "Sign-in on the live demo is gated by a demo access code. All people, policies and numbers in it are synthetic.",
+  statusNote: "The live demo runs on synthetic data behind an access code. Code access is available on request.",
+  /* Selected Work card (project 05). Product facts, not business outcomes: HR Buddy runs on synthetic data. */
+  index: "05",
+  cardKicker: "Independent AI product · 0→1",
+  cardTitle: "Designing and Building an AI-Powered HRMS",
+  cardContext:
+    "HR Buddy is a working HRMS I took from product definition to a live product: employee self-service, manager workflows and HR administration across 16 modules, with an AI assistant that answers questions and prepares requests for employees to confirm.",
+  cardRoles: [
+    { k: "Product strategy", v: "Vision, hypothesis, PRDs and phased scope" },
+    { k: "Product execution", v: "Architecture decisions, workflow design, testing and launch" },
+    { k: "AI design", v: "What the assistant may see and do, safeguards, and an 87-question evaluation set" },
+  ],
+  cardFacts: [
+    "41 permission-checked read tools; the assistant prepares requests but never submits them",
+    "Sensitive HR data (salary, ratings, disciplinary) never reaches the model",
+  ],
   summary:
-    "An independent experiment: a 16-module enterprise HRMS with a permission-aware AI assistant, taken from first prototype to production in 11 days.",
+    "HR Buddy: a 16-module HRMS with an AI assistant that answers from live HR data and acts only within the employee's own permissions. Product strategy, AI safeguards, architecture and evaluation.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -93,14 +88,13 @@ export const opportunity = {
     { who: "HR administrators", what: "Configure organisation, policies, workflows and forms without code changes." },
     { who: "AI", what: "Make HR interactions more accessible and actionable, inside the same permissions as the person asking." },
   ],
-  note: "This is a product hypothesis, tested by building. No customer research or user interviews were run for HR Buddy.",
 };
 
 export const experiences = [
   {
     id: "employee",
     label: "Employee experience",
-    shot: shots.dashboard,
+    shot: shots.leave,
     items: ["Home and profile", "Attendance", "Leave", "Work from home", "Helpdesk", "Policies", "Documents", "Performance", "Goals and KPIs", "Requests and approvals"],
   },
   {
@@ -197,46 +191,28 @@ export const safeguards = [
   { title: "Rate and token limits", body: "6 tool calls and 45 seconds per turn, 30 messages a minute per user, and a daily token ceiling with an alert at 80%." },
 ];
 
-export const stack: { layer: string; items: { name: string; note?: string; status?: "live" | "ready" }[] }[] = [
-  { layer: "Frontend", items: [{ name: "React 18" }, { name: "Vite 6" }, { name: "TypeScript 5.7" }, { name: "React Router 6" }, { name: "TanStack Query 5" }] },
-  { layer: "Backend", items: [{ name: "Hono 4" }, { name: "Node.js 22" }, { name: "Zod", note: "input checks" }, { name: "jose", note: "signed sessions" }] },
-  { layer: "Data", items: [{ name: "PostgreSQL / Neon", note: "production and Preview" }, { name: "PGlite", note: "local, in-process" }, { name: "9 SQL migrations", note: "additive only" }] },
-  {
-    layer: "AI",
-    items: [
-      { name: "Google Gemini Flash-Lite", note: "live in production", status: "live" },
-      { name: "Anthropic adapter", note: "built and tested, not connected", status: "ready" },
-      { name: "Mock provider", note: "local development and tests" },
-    ],
-  },
-  { layer: "Security", items: [{ name: "AES-256-GCM", note: "sensitive fields, salary slips" }, { name: "Append-only audit", note: "enforced in the database" }, { name: "OAuth client credentials", note: "public API" }] },
-  { layer: "Delivery", items: [{ name: "Vercel", note: "region sin1, daily cron" }, { name: "GitHub Actions", note: "Node 22" }, { name: "Vitest", note: "with React Testing Library" }] },
-];
 
 export const validation = [
-  { k: "87", label: "AI evaluation questions", detail: "67 tuned and 20 held out. Run against the real chat API with network access blocked, measuring intent, completion and logging." },
-  { k: "15", label: "Production demo workflows passed", detail: "Checked on production on 11 November 2026, after three wording fixes." },
+  { k: "87", label: "AI evaluation questions", detail: "67 used while tuning and 20 held out. Run against the real chat API with network access blocked, measuring intent, completion and logging." },
+  { k: "15", label: "End-to-end demo workflows", detail: "Walked through on production. The walkthrough found three wording issues the automated suite had missed." },
   { k: "20", label: "Test files", detail: "Including a route × persona permission check across every API route." },
   { k: "CI", label: "Typecheck, tests and AI evaluation", detail: "GitHub Actions on every push and pull request." },
-  { k: "11 Nov", label: "Production deployment", detail: "Both phases merged to production in November 2026, with migrations applied and no reseed." },
+  { k: "Additive", label: "Production releases", detail: "Every release applies additive migrations only; a database with data is never dropped or reseeded." },
 ];
-export const validationNote = "No AI accuracy percentage or adoption figure is published. HR Buddy runs on synthetic data and has no real users.";
 
-export const timeline = [
-  { date: "1 Nov", title: "First prototype", body: "A prototype on synthetic data, served under /hr-buddy." },
-  { date: "3 Nov", title: "PRD v0.3 rebuild", body: "Backend and UI rebuilt from the revised PRD: employee view, admin console and candidate portal." },
-  { date: "9–10 Nov", title: "Core HRMS and AI modules", body: "Migrations, the assistant, helpdesk, WFH, salary slips, policy library, KPIs and objectives." },
-  { date: "11 Nov", title: "Phase 1 and Phase 2 deployed", body: "Modules merged to production, with demo content added to the existing database and Gemini switched on for synthetic data." },
-  { date: "11 Nov", title: "Production checks and wording fixes", body: "15 demo workflows checked on production. The fixes stopped the assistant naming a page that does not exist or showing raw field names." },
+/** How the product was run: method, not dates */
+export const method = [
+  { title: "Requirements as a catalogue", body: "Every requirement has an ID by area, from organisation and access to leave and performance. The assistant has its own PRD and use-case catalogue, mapped to the tools it needs, with a gap analysis before build." },
+  { title: "Scope written down, including what is out", body: "The build plan records what was removed from version 1 and every deviation, such as SSO, MFA and OCR being simulated or not built." },
+  { title: "Evaluation before launch", body: "87 questions, 67 used while tuning and 20 held out, so phrasing the build never saw shows where answers stop generalising. They run against the real chat API in CI." },
+  { title: "Production discipline", body: "An acceptance check per phase, a rehearsal against a copy of the production database with a restore point, and an end-to-end walkthrough before sign-off." },
 ];
 
 export const lessons = [
-  { title: "Detailed PRDs are the steering wheel", body: "The rebuild on 3 November came from a revised PRD, not from patching code. With an AI writing most of the code, the quality of the requirements decided the quality of the product." },
-  { title: "AI-assisted development accelerates execution", body: "It collapsed the distance between a decision and a working screen, so more of my time went on product questions: scope, rules, edge cases and wording." },
+  { title: "Requirements quality decides product quality", body: "When scope drifted, I revised the PRD and rebuilt from it rather than patching. The clearer the requirement, the fewer wrong turns." },
   { title: "Architecture decisions matter more, not less", body: "Choosing early that every route declares a permission, and that the assistant uses those same routes, is what made a safe assistant possible later without a rewrite." },
   { title: "Enterprise AI needs permission boundaries", body: "An assistant that answers HR questions is easy. One that cannot see or do more than the person using it has to be designed in from the start." },
-  { title: "Generated code is not tested code", body: "Typechecks, a permission matrix, an evaluation set and a production walkthrough each caught different things. The final wording fixes came from using the product, not from the test suite." },
-  { title: "A working product is not a hardened deployment", body: "HR Buddy is live and works end to end on synthetic data. Real SSO, sent notifications, load and penetration testing and an accessibility audit are still ahead." },
+  { title: "Each layer of testing catches something different", body: "Type checks, a permission matrix, an evaluation set and a production walkthrough each found issues the others missed." },
 ];
 
 /** The 16 modules grouped by what they do for the organisation */
@@ -259,8 +235,8 @@ export const productDecisions = [
 ];
 
 export const tradeoffs = [
-  { title: "Speed vs hardening", body: "The timeline bought a complete, working product. It did not buy SSO, sent notifications, load testing or an accessibility audit, and the product says so." },
-  { title: "Free model vs data protection", body: "A free-tier model kept the experiment at zero cost, and is the reason only synthetic data is allowed." },
+  { title: "Breadth vs hardening", body: "I prioritised a complete employee journey over enterprise hardening. SSO, live notifications, load testing and an accessibility audit are scheduled, not built." },
+  { title: "Free model vs data protection", body: "A free-tier model keeps running costs at zero, and is the reason only synthetic data is allowed." },
   { title: "Provider choice vs lock-in", body: "An Anthropic adapter was built and tested behind the same interface but left unconnected, so switching needs a key and a setting, not code." },
   { title: "Breadth vs depth", body: "16 modules show the shape of a full HRMS. Some Phase 2 items from the PRD, such as a report builder and dashboards, were deliberately left out." },
 ];
@@ -282,6 +258,8 @@ export const status = {
   ],
 };
 
+export const maturityNote = "Not yet tested with real users or customer research, so no adoption or AI accuracy figure is claimed.";
+
 export const nextSteps = [
   "Real SSO and MFA",
   "Live email and push notifications",
@@ -292,73 +270,3 @@ export const nextSteps = [
   "Load and penetration testing",
   "Accessibility audit",
 ];
-
-
-/* ------------------------------------------------------------------ */
-/* AI experiment narrative                                              */
-/* ------------------------------------------------------------------ */
-
-export const experiment = {
-  title: "Building an Enterprise Product with AI: An 11-Day Experiment",
-  titleLines: ["Building an Enterprise", "Product with AI"],
-  subtitle: "An 11-day experiment",
-  intro:
-    "HR Buddy was a test of a question I care about as a product leader: if AI can write most of the code, what does the product owner's job become? This page is about the method. The product itself is in the case study.",
-  layers: [
-    {
-      kicker: "AI used to build HR Buddy",
-      name: "Claude Code",
-      model: "Claude Opus 5.5",
-      body: "My development partner, working from the HR Buddy PRDs inside the repository. It wrote code, migrations and tests that I reviewed, ran and merged into main.",
-      fact: "40 commits co-authored by Claude",
-    },
-    {
-      kicker: "AI inside HR Buddy",
-      name: "Google Gemini",
-      model: "Gemini Flash-Lite",
-      body: "The live in-product assistant. It answers HR questions through permission-checked tools and prepares requests for the employee to confirm.",
-      fact: "Live on production since 11 Nov 2026",
-    },
-  ],
-  lifecycle: [
-    { stage: "Product vision", body: "One platform for the employee journey, with an assistant that acts inside the user's own permissions." },
-    { stage: "PRDs", body: "Requirements for the HRMS and for the conversational agent, with a use case catalogue and test cases." },
-    { stage: "Architecture", body: "One TypeScript codebase, every route declared with a permission, plain Postgres, additive migrations." },
-    { stage: "Implementation", body: "Built module by module (M0 to M13), from the core HR modules to the Phase 2 additions." },
-    { stage: "AI integration", body: "Read tools over existing routes, prepared actions with confirmation cards, and an admin console for the assistant." },
-    { stage: "Testing", body: "20 test files, a route × persona permission matrix and an 87-question evaluation set, run in CI." },
-    { stage: "Production deployment", body: "Merged to production on 11 November, then checked workflow by workflow on the live site." },
-  ],
-  requirements: [
-    { title: "A catalogue, not a wish list", body: "The PRD v0.3 catalogue gives every requirement an ID by area: organisation, employee, access, platform, lifecycle, onboarding, attendance, leave, performance and non-functional." },
-    { title: "Screens and engines specified", body: "A Phase 1 PRD numbers 12 employee screens and 14 admin screens, and defines the shared engines: scopes, policy resolution, approval flows, notifications, audit and effective dating." },
-    { title: "Scope written down, including what is out", body: "The build plan lists what was removed from version 1 and every deviation, such as SSO, MFA and OCR being simulated or not built." },
-    { title: "The assistant had its own requirements", body: "A separate PRD and a use case catalogue for the conversational agent, mapped to the tools it would need, with a gap analysis before build." },
-  ],
-  building: [
-    "Claude Code worked inside the repository from the PRDs and the build plan, module by module, writing code, migrations and tests together.",
-    "I reviewed, ran and merged the work. 40 commits are co-authored by Claude.",
-    "Before production, an acceptance check recorded evidence for each phase and listed what had to happen before merging: a rehearsal against a copy of the production database with a restore point, and my go-ahead.",
-    "Deployments apply additive migrations only. A database with data is never dropped or reseeded, and production refuses resets.",
-  ],
-  aiTesting: [
-    { title: "A deterministic stand-in", body: "A rule-based mock provider lets the assistant's tools, cards and logging be tested without calling a model or the network." },
-    { title: "Tuned and held-out questions", body: "87 evaluation questions: 67 used while tuning and 20 held out, so phrasing the build never saw shows where answers stop generalising." },
-    { title: "Measured on the real chat API", body: "The evaluation runs against the real chat API with network access blocked, measuring intent, completion and logging. It runs in CI on every push." },
-    { title: "Then used for real", body: "15 demo workflows were walked through on production. Three wording issues the suite had not caught were fixed the same day." },
-  ],
-  controls: [
-    "The assistant calls the same permission-checked routes as the screens, as the signed-in user.",
-    "It can prepare a leave, WFH or helpdesk request, but only the employee's Confirm submits it.",
-    "Salary, compensation, ratings and disciplinary data never reach the model.",
-    "Every tool call is audited, and usage is capped per turn, per minute and per day.",
-  ],
-  lessons: [
-    "AI changes where the product owner's time goes, from chasing delivery to deciding scope, rules and wording.",
-    "The PRD becomes executable. Vague requirements produce plausible but wrong code faster than before.",
-    "Responsible AI is an architecture decision, made before the first prompt is written.",
-    "Passing tests is a floor. Using the product end to end on production still found issues the suite did not.",
-  ],
-  disclaimer:
-    "This experiment does not show that AI replaces an engineering organisation, or that HR Buddy is ready for enterprise scale. It shows how far one product owner can take a well-specified product with AI as a development partner, and where human judgment stayed essential.",
-};

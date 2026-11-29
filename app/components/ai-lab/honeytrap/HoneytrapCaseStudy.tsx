@@ -125,8 +125,7 @@ export function HoneytrapCaseStudy() {
             <div className="grid gap-8 lg:grid-cols-12">
               <Reveal className="prose-case lg:col-span-5">
                 <p>
-                  The initial interface was designed in Lovable, then rebuilt as a React single-page app. A Python FastAPI service does the parsing and analysis; it keeps
-                  nothing between requests.
+                  A React web app with a Python FastAPI service for parsing and analysis. The service keeps nothing between requests.
                 </p>
                 <p>
                   Analysis is three layers: statistics (every number in a report comes from here or from a finding&apos;s evidence), one rule-based detector per lens, and a
@@ -137,7 +136,7 @@ export function HoneytrapCaseStudy() {
             </div>
           </Section>
 
-          <Section n={n("quality")} id="quality" title="A small, testable product built with an AI coding partner">
+          <Section n={n("quality")} id="quality" title="Quality: tested at every layer">
             <div className="grid gap-4 md:grid-cols-3">
               {h.quality.map((q, i) => (
                 <Reveal key={q.label} delay={i * 0.06} className="rounded-xl border border-ink/10 bg-paper p-6">
@@ -147,7 +146,7 @@ export function HoneytrapCaseStudy() {
                 </Reveal>
               ))}
             </div>
-            <Reveal><p className="mt-4 text-sm text-mute">{h.qualityNote} Built over two days (18 and 24 November 2026) with Claude as the coding partner.</p></Reveal>
+            <Reveal><p className="mt-4 text-sm text-mute">{h.qualityNote}</p></Reveal>
           </Section>
 
           <Section n={n("status")} id="status" title="A working prototype; real-world accuracy is not yet established">

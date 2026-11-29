@@ -1,15 +1,15 @@
 import Image from "next/image";
-import { about, site, toolkit } from "@/content/site";
+import { about, site } from "@/content/site";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
 
 /**
  * First half of the closing section (About & contact). Career detail lives in
  * Leadership & experience, so this keeps to the person: origin, how I work
- * with AI, what I'm looking for, and the toolkit.
+ * with AI and what I'm looking for. The toolkit lives on the resume.
  */
 export function About() {
   return (
-    <section id="about" className="relative border-t border-ink/10 py-24 md:py-32" aria-labelledby="about-title">
+    <section id="about" className="relative border-t border-ink/10 py-16 md:py-24" aria-labelledby="about-title">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <figure>
@@ -32,17 +32,6 @@ export function About() {
             ))}
           </div>
 
-          <Reveal className="mt-12">
-            <p className="label mb-4 text-mute">Working toolkit</p>
-            <dl className="grid gap-5 sm:grid-cols-2">
-              {toolkit.map((g) => (
-                <div key={g.group} className="border-t border-ink/10 pt-4">
-                  <dt className="text-sm font-medium">{g.group}</dt>
-                  <dd className="mt-1.5 font-mono text-xs leading-relaxed text-ink-2">{g.items.join(" · ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </div>
       </div>
     </section>

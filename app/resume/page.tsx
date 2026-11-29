@@ -47,7 +47,7 @@ export default function ResumePage() {
           <section className="mt-8" aria-labelledby="r-summary">
             <h2 id="r-summary" className="label text-cobalt">Summary</h2>
             <p className="mt-3 leading-relaxed text-ink-2">
-              Product leader with 11 years of experience, seven of them owning enterprise and customer-facing portfolios. At HT Media I run the product vertical across Print, Digital, Jobs and Radio and the enterprise estate (Salesforce, SAP, Zoho), leading a 20-person product and engineering organisation and reporting to the CIO. Strongest where revenue meets systems: Salesforce-native sales and order-to-cash, 0→1 operational platforms, and applied AI across products serving 50M+ users.
+              Product leader with 11+ years of experience, seven of them owning enterprise and customer-facing portfolios. At HT Media I run the product vertical across Print, Digital, Jobs and Radio and the enterprise estate (Salesforce, SAP, Zoho), leading a 20-person product and engineering organisation and reporting to the CIO. Strongest where revenue meets systems: Salesforce-native sales and order-to-cash, 0→1 operational platforms, and applied AI across products serving 50M+ users.
             </p>
           </section>
 

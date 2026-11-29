@@ -17,7 +17,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const url = `/work/${params.slug}`;
   if (params.slug === hrBuddy.slug) {
     return {
-      title: `${hrBuddy.cardTitle}: Case study`,
+      title: `${hrBuddy.title}: Case study`,
       description: hrBuddy.summary,
       alternates: { canonical: url },
       openGraph: { type: "article", url, title: `${hrBuddy.title} · ${site.name}`, description: hrBuddy.summary, images: [shots.dashboard.src] },
